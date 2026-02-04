@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- ===== BASE PROPERTIES ===== -->
+    <property name="LOG_PATH" value="logs"/>
+    <property name="LOG_PATTERN"
+              value="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n"/>
+
+    <!-- ===== APPENDERS ===== -->
+
+    <!-- Controllers -->
+    <appender name="CONTROLLER_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_PATH}/controller.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_PATH}/controller.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>7</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Services + Saver -->
+    <appender name="SERVICE_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_PATH}/service.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_PATH}/service.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>14</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Repository -->
+    <appender name="REPO_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_PATH}/repository.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_PATH}/repository.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>14</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Exceptions / Handlers -->
+    <appender name="ERROR_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_PATH}/error.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_PATH}/error.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+
+    <!-- ===== PACKAGE LOGGERS ===== -->
+
+    <!-- Controllers -->
+    <logger name="com.example.user.controller"
+            level="INFO" additivity="false">
+        <appender-ref ref="CONTROLLER_FILE"/>
+    </logger>
+
+    <!-- Services & Saver -->
+    <logger name="com.example.user.service"
+            level="DEBUG" additivity="false">
+        <appender-ref ref="SERVICE_FILE"/>
+    </logger>
+
+    <logger name="com.example.user.saver"
+            level="DEBUG" additivity="false">
+        <appender-ref ref="SERVICE_FILE"/>
+    </logger>
+
+    <!-- Repositories -->
+    <logger name="com.example.user.repo"
+            level="INFO" additivity="false">
+        <appender-ref ref="REPO_FILE"/>
+    </logger>
+
+    <!-- Exception / Handler -->
+    <logger name="com.example.user.exception"
+            level="ERROR" additivity="false">
+        <appender-ref ref="ERROR_FILE"/>
+    </logger>
+
+    <logger name="com.example.user.handler"
+            level="ERROR" additivity="false">
+        <appender-ref ref="ERROR_FILE"/>
+    </logger>
+
+    <!-- ===== SILENT / LOW VALUE PACKAGES ===== -->
+
+    <logger name="com.example.user.dto" level="OFF"/>
+    <logger name="com.example.user.entity" level="OFF"/>
+    <logger name="com.example.user.enums" level="OFF"/>
+    <logger name="com.example.user.mapper" level="OFF"/>
+    <logger name="com.example.user.config" level="WARN"/>
+
+    <!-- ===== ROOT ===== -->
+    <root level="WARN"/>
+</configuration>

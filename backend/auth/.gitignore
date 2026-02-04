@@ -1,0 +1,48 @@
+# ===== Maven / Gradle =====
+target/
+build/
+*.jar
+*.war
+*.ear
+
+# ===== IntelliJ IDEA =====
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# ===== Eclipse =====
+.classpath
+.project
+.settings/
+
+# ===== OS files =====
+.DS_Store
+Thumbs.db
+
+# ===== Logs =====
+logs/
+*.log
+
+# ===== Environment / Config =====
+.env
+.env.*
+application-local.yml
+application-prod.yml
+application-dev.yml
+
+# ===== Spring Boot =====
+spring.log
+
+# ===== Test reports =====
+surefire-reports/
+failsafe-reports/
+
+# ===== Lombok =====
+lombok.config
+
+# ===== Temporary files =====
+*.tmp
+*.swp
+*.bak
