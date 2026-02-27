@@ -11,6 +11,9 @@ public class UserClient {
     private final RestTemplate restTemplate;
 
     public UserDto getUserByEmail (String email) {
-        return restTemplate.getForObject("/users/{email}", UserDto.class, email);
+        return restTemplate.getForObject(
+                "http://user-service:8082/users/email?email=" + email,
+                UserDto.class
+        );
     }
 }

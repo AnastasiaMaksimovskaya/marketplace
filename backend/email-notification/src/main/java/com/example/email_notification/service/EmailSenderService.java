@@ -27,7 +27,7 @@ public class EmailSenderService {
 
     public void sendVerificationEmail(UserRegisteredEvent userRegisteredEvent) {
 
-        String link = "https://localhost:8080/auth/verify?token=" + userRegisteredEvent.verificationToken();
+        String link = "http://localhost:8082/users/verify?token=" + userRegisteredEvent.verificationToken();
 
         MimeMessage message = mailSender.createMimeMessage();
         try {

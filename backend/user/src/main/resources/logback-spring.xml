@@ -9,6 +9,11 @@
     <!-- ===== APPENDERS ===== -->
 
     <!-- Controllers -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
     <appender name="CONTROLLER_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
         <file>${LOG_PATH}/controller.log</file>
         <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
@@ -102,4 +107,7 @@
 
     <!-- ===== ROOT ===== -->
     <root level="WARN"/>
+    <root level="DEBUG">
+        <appender-ref ref="CONSOLE"/>
+    </root>
 </configuration>

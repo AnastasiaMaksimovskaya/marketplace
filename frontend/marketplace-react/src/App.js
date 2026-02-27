@@ -4,10 +4,11 @@ import Register from "./auth/Register";
 import Login from "./auth/Login";
 import RegistrationSuccess from "./auth/RegistrationSuccess";
 import { ToastContainer } from "react-toastify";
+import {AuthProvider} from "./contexts/AuthContext";
 
 function App() {
     return (
-        <>
+        <AuthProvider>
             <Routes>
                 <Route path="/" element={<Navigate to="/login"/>}/>
 
@@ -27,7 +28,7 @@ function App() {
                 draggable
                 theme="colored"
             />
-        </>
+        </AuthProvider>
     );
 }
 

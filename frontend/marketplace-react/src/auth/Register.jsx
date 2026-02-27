@@ -1,7 +1,7 @@
 import {useState} from "react";
 import {useNavigate, Link} from "react-router-dom";
 import styles from "./styles";
-import api from "./api";
+import api from "../api";
 
 function Register() {
     const navigate = useNavigate();

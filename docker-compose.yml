@@ -64,7 +64,7 @@ services:
       dockerfile: Dockerfile
     container_name: auth-service
     ports:
-      - "8081:8080"
+      - "8081:8081"
     environment:
       JWT_SECRET: ${JWT_SECRET}
       SPRING_REDIS_HOST: redis
@@ -80,7 +80,7 @@ services:
       dockerfile: Dockerfile
     container_name: user-service
     ports:
-      - "8082:8080"
+      - "8082:8082"
     environment:
       SPRING_R2DBC_URL: r2dbc:postgresql://user-postgres:5432/${USER_POSTGRES_DB}
       SPRING_R2DBC_USERNAME: ${USER_POSTGRES_USER}
@@ -92,7 +92,7 @@ services:
 
       SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
 
-      SERVER_PORT: 8080
+      SERVER_PORT: 8082
     depends_on:
       - user-postgres
       - kafka
@@ -124,7 +124,7 @@ services:
       dockerfile: Dockerfile
     container_name: email-notification-service
     ports:
-      - "8083:8080"
+      - "8085:8085"
     environment:
       SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
 
@@ -161,7 +161,7 @@ services:
   # front
   frontend:
     build:
-      context: ./frontend/login
+      context: ./frontend/marketplace-react
       dockerfile: Dockerfile
     container_name: marketplace-frontend
     ports:

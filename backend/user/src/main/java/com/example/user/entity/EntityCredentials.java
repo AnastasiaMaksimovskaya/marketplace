@@ -5,7 +5,6 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.jspecify.annotations.Nullable;
 import org.springframework.data.annotation.*;
 import org.springframework.data.relational.core.mapping.Column;
 import org.springframework.data.relational.core.mapping.Table;
@@ -42,7 +41,7 @@ public class EntityCredentials extends BaseEntity<String> {
     }
 
     @Override
-    public @Nullable String getId() {
+    public  String getId() {
         return userId;
     }
 }

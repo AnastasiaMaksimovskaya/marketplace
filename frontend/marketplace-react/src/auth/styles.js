@@ -111,7 +111,7 @@ export const styles = {
     },
     loginLink: {
         marginLeft: 6,
-        paddingTop: "60px",
+        marginTop: "20px",
         color: "#4f46e5",
         cursor: "pointer",
         fontWeight: 600,

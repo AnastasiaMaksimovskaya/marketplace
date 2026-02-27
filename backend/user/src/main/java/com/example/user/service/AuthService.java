@@ -46,21 +46,21 @@ public class AuthService {
     private final OutboxEventRepo outboxEventRepo;
 
     public Mono<EntityCredentials> findByEmail(String email) {
-        return userCredentialRepo.findById(email);
+        return userCredentialRepo.findByEmail(email);
     }
 
     @Transactional
     public Mono<UserResponseDto> saveUser(UserRequestDto userRequestDto) {
         return userCredentialRepo.findByEmail(userRequestDto.getEmail()).flatMap(entityCredentials -> {
             if (entityCredentials.getIsEmailVerified()) {
-                return Mono.error(new InfoException("user already exists" ));
+                return Mono.error(new InfoException("user already exists"));
             } else if (entityCredentials.getStatus().equals(StatusEnum.BLOCKED)) {
-                return Mono.error(new InfoException("user was blocked" ));
+                return Mono.error(new InfoException("user was blocked"));
             }
             return emailVerificationTokenRepo.existsActiveTokenByUserId(entityCredentials.getUserId())
                     .flatMap(hasActive -> {
                         if (hasActive) {
-                            return Mono.error(new InfoException("email already exists" ));
+                            return Mono.error(new InfoException("email already exists"));
                         } else {
                             return Mono.<UserResponseDto>empty();
                         }
@@ -75,7 +75,7 @@ public class AuthService {
             return userCredentialRepo.save(userCredentials).onErrorMap(ex -> {
                         if (ex instanceof org.springframework.dao.DuplicateKeyException ||
                                 (ex.getMessage() != null && ex.getMessage().contains("uq_user_email"))) {
-                            return new InfoException("email already exists" );
+                            return new InfoException("email already exists");
                         }
                         return ex;
                     }).flatMap(credentials -> {
@@ -116,5 +116,23 @@ public class AuthService {
         emailVerificationToken.setCreatedAt(Instant.now());
         emailVerificationToken.setExpiresAt(Instant.now().plus(Duration.ofHours(24)));
         return emailVerificationTokenRepo.save(emailVerificationToken).doOnSuccess(EmailVerificationToken::markNotNew).map(EmailVerificationToken::getToken);
+    }
+
+    public Mono<Void> verifyByToken(String token) {
+        Mono<EmailVerificationToken> emailVerificationToken = emailVerificationTokenRepo.findById(token);
+        return emailVerificationToken.flatMap(emailVerificationToken1 -> {
+            if (emailVerificationToken1 == null) {
+                return Mono.error(new InfoException("email verification token is wrong"));
+            }
+            String userId = emailVerificationToken1.getUserId();
+            return userCredentialRepo.findById(userId).flatMap(entityCredentials -> {
+                if (entityCredentials.getIsEmailVerified()) {
+                    return Mono.error(new InfoException("email already verified"));
+                }
+                entityCredentials.setIsEmailVerified(true);
+                entityCredentials.setStatus(StatusEnum.ACTIVE);
+                return userCredentialRepo.save(entityCredentials).then();
+            });
+        });
     }
 }
